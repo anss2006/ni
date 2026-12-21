@@ -13,7 +13,9 @@ const home = process.platform === 'win32'
 
 const defaultRcPath = path.join(home || '~/', '.nirc')
 
-const rcPath = customRcPath ? path.resolve(customRcPath) : defaultRcPath
+const rcPath = customRcPath
+  ? path.resolve(customRcPath)
+  : defaultRcPath
 
 interface Config {
   defaultAgent: Agent | 'prompt'
@@ -84,7 +86,9 @@ function readRcFile(path: string): Partial<Config> {
 
     const suggestion = suggestKey(key)
     console.warn(
-      `[ni] unknown option "${key}" in ${path}${suggestion ? ` (did you mean "${suggestion}"?)` : ''}`,
+      `[ni] unknown option "${key}" in ${path}${suggestion
+        ? ` (did you mean "${suggestion}"?)`
+        : ''}`,
     )
   }
 
@@ -99,7 +103,12 @@ export async function getConfig(): Promise<Config> {
     if (customRcPath && !rcExists)
       console.warn(`[ni] NI_CONFIG_FILE points to ${rcPath}, which does not exist`)
 
-    config = { ...defaultConfig, ...(rcExists ? readRcFile(rcPath) : null) }
+    config = {
+      ...defaultConfig,
+      ...(rcExists
+        ? readRcFile(rcPath)
+        : null),
+    }
 
     if (process.env.NI_DEFAULT_AGENT)
       config.defaultAgent = process.env.NI_DEFAULT_AGENT as Agent

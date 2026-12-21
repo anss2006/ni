@@ -121,7 +121,10 @@ export async function run(fn: Runner, args: string[], options: DetectOptions & R
   if (args.length === 1 && (args[0]?.toLowerCase() === '-v' || args[0] === '--version')) {
     const getCmd = (a: Agent) => AGENTS.includes(a)
       ? getCommand(a, 'agent', ['-v'])
-      : { command: a, args: ['-v'] }
+      : {
+          command: a,
+          args: ['-v'],
+        }
     const xVersionOptions = {
       nodeOptions: {
         cwd,
@@ -133,7 +136,9 @@ export async function run(fn: Runner, args: string[], options: DetectOptions & R
       const { command, args } = getCmd(a as Agent)
       try {
         const { stdout } = await x(command, args, xVersionOptions)
-        return stdout.startsWith('v') ? stdout : `v${stdout}`
+        return stdout.startsWith('v')
+          ? stdout
+          : `v${stdout}`
       }
       catch {
         // Soft-fail when an agent binary is broken (e.g. corepack-enabled npm EACCES).

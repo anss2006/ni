@@ -120,11 +120,17 @@ export const bunCatalogProvider: CatalogProvider = {
     const target = nested ? workspaces! : json
 
     if (catalogName === 'default') {
-      target.catalog = { ...(target.catalog ?? {}), [pkgName]: version }
+      target.catalog = {
+        ...(target.catalog ?? {}),
+        [pkgName]: version,
+      }
     }
     else {
       target.catalogs = target.catalogs ?? {}
-      target.catalogs[catalogName] = { ...(target.catalogs[catalogName] ?? {}), [pkgName]: version }
+      target.catalogs[catalogName] = {
+        ...(target.catalogs[catalogName] ?? {}),
+        [pkgName]: version,
+      }
     }
 
     fs.writeFileSync(config.filePath, formatPackageJson(json, content))
@@ -135,7 +141,10 @@ export const bunCatalogProvider: CatalogProvider = {
       existing.packages[pkgName] = version
     }
     else {
-      config.catalogs.push({ name: catalogName, packages: { [pkgName]: version } })
+      config.catalogs.push({
+        name: catalogName,
+        packages: { [pkgName]: version },
+      })
     }
   },
 }

@@ -8,7 +8,9 @@ import { parseNa, run } from '../../src'
 
 async function writeFakeBin(dir: string, name: string, script: { win32: string, unix: string }) {
   const isWindows = process.platform === 'win32'
-  const binPath = path.join(dir, isWindows ? `${name}.cmd` : name)
+  const binPath = path.join(dir, isWindows
+    ? `${name}.cmd`
+    : name)
   await fs.writeFile(binPath, isWindows ? script.win32 : script.unix)
   if (!isWindows)
     await fs.chmod(binPath, 0o755)
@@ -31,7 +33,10 @@ describe('--version with a broken agent (#271)', () => {
     fixture = await fs.mkdtemp(path.join(tmpdir(), 'ni-version-'))
     systemBin = path.join(fixture, 'bin')
     cwd = path.join(fixture, 'cwd')
-    await Promise.all([fs.mkdir(systemBin), fs.mkdir(cwd)])
+    await Promise.all([
+      fs.mkdir(systemBin),
+      fs.mkdir(cwd),
+    ])
     await writeFakeBin(systemBin, 'npm', BROKEN_BIN)
 
     previousPath = process.env.PATH

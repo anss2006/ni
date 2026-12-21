@@ -8,7 +8,9 @@ export function detectIndent(content: string): string {
 export function formatPackageJson(data: unknown, originalContent: string): string {
   const indent = detectIndent(originalContent)
   const serialized = `${JSON.stringify(data, null, indent)}\n`
-  return originalContent.includes('\r\n') ? serialized.replaceAll('\n', '\r\n') : serialized
+  return originalContent.includes('\r\n')
+    ? serialized.replaceAll('\n', '\r\n')
+    : serialized
 }
 
 export type DepType = 'dependencies' | 'devDependencies' | 'peerDependencies'
