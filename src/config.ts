@@ -1,5 +1,6 @@
 import type { Agent } from 'package-manager-detector'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
 import ini from 'ini'
@@ -107,7 +108,13 @@ export async function getConfig(cwd: string = process.cwd()): Promise<Config> {
       console.warn(`[ni] NI_CONFIG_FILE points to ${rcPath}, which does not exist`)
   }
   else {
+    const homeConfig = path.resolve(os.homedir(), '.nirc')
     const rcFiles = findConfigFiles(resolvedCwd, '.nirc').reverse()
+    const homeIndex = rcFiles.indexOf(homeConfig)
+    if (homeIndex > 0) {
+      rcFiles.splice(homeIndex, 1)
+      rcFiles.unshift(homeConfig)
+    }
     for (const filePath of rcFiles)
       Object.assign(fileConfig, readRcFile(filePath))
   }

@@ -223,6 +223,25 @@ describe('upward .nirc discovery', () => {
     expect(warn).toHaveBeenCalledTimes(1)
   })
 
+  it('applies ~/.nirc as baseline before ancestors above home', async () => {
+    const shared = makeTempDir('ni-shared-')
+    const home = join(shared, 'user')
+    const project = join(home, 'project')
+    fs.mkdirSync(project, { recursive: true })
+    fs.writeFileSync(join(shared, '.nirc'), 'defaultAgent=pnpm\n')
+    fs.writeFileSync(join(home, '.nirc'), 'defaultAgent=npm\nglobalAgent=yarn\n')
+
+    vi.stubEnv('NI_CONFIG_FILE', undefined)
+    vi.stubEnv('HOME', home)
+    vi.stubEnv('USERPROFILE', home)
+
+    const { getConfig } = await import('../../src/config')
+    const config = await getConfig(project)
+
+    expect(config.defaultAgent).toBe('pnpm')
+    expect(config.globalAgent).toBe('yarn')
+  })
+
   it('caches configs separately per cwd', async () => {
     const home = makeTempDir('ni-home-')
     const projectA = makeTempDir('ni-a-')
